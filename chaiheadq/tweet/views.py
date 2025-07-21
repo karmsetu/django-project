@@ -25,7 +25,7 @@ def tweet_create(request):
         form = TweetForms()
     return render(request, 'tweet_form.html', {'form':form})
 
-def tweet_request(request, tweet_id):
+def tweet_edit(request, tweet_id):
     tweet = get_object_or_404(Tweet, pk=tweet_id, user= request.user)
     if request.method == 'POST':
         form = TweetForms(request.POST, request.FILES, instance=tweet)

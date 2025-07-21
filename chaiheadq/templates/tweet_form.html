@@ -1,0 +1,13 @@
+{% extends "layout.html" %} {% block title %}tweet {% endblock %} {% comment %}
+{% endcomment %} {% block content %}
+<h1 class="text-center mt-4">welcome to chais</h1>
+<h2>{% if form.instance.pk %}Edit Tweet {% else %} Create Tweet{% endif %}</h2>
+
+<form method="POST" enctype="multipart/form-data" class="">
+    {% csrf_token %} {% comment %} {% endcomment %} {{ form.as_p}} {% comment %}
+    {% endcomment %}
+    <button class="btn btn-warning" type="submit">submit</button>
+</form>
+
+<a href="{% url 'tweet_list' %}">Back to tweet list</a>
+{% endblock %}
