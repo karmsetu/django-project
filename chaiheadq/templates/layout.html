@@ -86,6 +86,21 @@
                         <button class="btn btn-outline-success" type="submit">
                             Search
                         </button>
+                        <a
+                            class="btn btn-primary mx-2"
+                            href="{% url 'tweet_list' %}"
+                        >
+                            Home
+                        </a>
+
+                        {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="btn-danger btn" type="submit">
+                                logout
+                            </button>
+                        </form>
+                        {% else %} {% endif %}
                     </form>
                 </div>
             </div>
